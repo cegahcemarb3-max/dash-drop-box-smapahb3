@@ -235,6 +235,8 @@ dialog::backdrop{background:rgba(18,18,18,.45)}
 .opts{display:grid;gap:8px;margin-top:20px}
 .opt{display:flex;justify-content:space-between;align-items:center;gap:14px;min-height:76px;padding:12px 12px 12px 20px;border-radius:var(--r-lg);background:var(--card);text-decoration:none;font-weight:600;font-size:17px;line-height:1.25;letter-spacing:-.02em}
 .opt i{display:inline-flex;align-items:center;justify-content:center;flex:none;width:48px;height:48px;border-radius:50%;background:var(--ink);color:var(--white)}
+.opt.is-ask{background:var(--white);color:#007a2f;box-shadow:inset 0 0 0 1.5px var(--green)}
+.opt.is-ask i{background:var(--green)}
 .sheet .fine{margin-top:14px;font-size:14px}
 .sheet .pill{width:100%;margin-top:18px}
 
@@ -424,7 +426,9 @@ var WA_OPTIONS = [
   {label:'Saya punya Sampah B3 berukuran besar',
    text:'Halo DLH Kota Semarang, saya memiliki Sampah B3 berukuran besar dan ingin mengajukan permintaan penjemputan.\nJenis barang: \nPerkiraan berat (kg): \nAlamat: '},
   {label:'Kami mengumpulkan Sampah B3 bersama warga RT/RW',
-   text:'Halo DLH Kota Semarang, kami mengumpulkan Sampah B3 bersama warga dan ingin mengajukan permintaan penjemputan.\nNama RT/RW atau komunitas: \nPerkiraan berat total (kg): \nAlamat: '}
+   text:'Halo DLH Kota Semarang, kami mengumpulkan Sampah B3 bersama warga dan ingin mengajukan permintaan penjemputan.\nNama RT/RW atau komunitas: \nPerkiraan berat total (kg): \nAlamat: '},
+  {label:'Saya ingin bertanya mengenai Sampah B3', cls:'is-ask',
+   text:'Halo DLH Kota Semarang, saya ingin bertanya mengenai Sampah B3:\n'}
 ];
 var CAT_COLOR = {'Kantor kelurahan':'#005eb8','Kantor kecamatan':'#db3eb1','Bank sampah':'#00b140','Sekolah':'#ff671f','Warga (RT/RW)':'#e4002b','Fasilitas lain':'#8d8d88'};
 var CAT_ORDER = ['Kantor kelurahan','Kantor kecamatan','Bank sampah','Sekolah','Warga (RT/RW)','Fasilitas lain'];
@@ -922,7 +926,7 @@ function setView(v){
 function setupWA(){
   var box = $('wa-opts'), dlg = $('wa');
   WA_OPTIONS.forEach(function(o){
-    var a = el('a', 'opt');
+    var a = el('a', o.cls ? 'opt ' + o.cls : 'opt');
     a.href = 'https://wa.me/' + WA_NUMBER + '?text=' + encodeURIComponent(o.text);
     a.target = '_blank'; a.rel = 'noopener';
     a.appendChild(el('span', '', o.label));
