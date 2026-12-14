@@ -86,12 +86,6 @@ h1 .g{color:var(--mute);font-size:clamp(18px,5.4vw,28px);letter-spacing:-.03em;m
 .fine{margin-top:14px;font-size:13px;line-height:1.45;color:var(--mute)}
 .textbtn{background:none;border:0;padding:0;font-weight:600;color:var(--ink);text-decoration:underline;text-underline-offset:3px}
 
-.lime{position:relative;display:flex;justify-content:space-between;align-items:stretch;gap:14px;background:var(--lime)}
-.lime .lbl .g{color:#5e6324}
-.lime-meta{margin-top:26px;font-size:16px;line-height:1.35;color:#5e6324}
-.lime-meta b{display:block;color:var(--ink);font-weight:600;font-size:18px;letter-spacing:-.02em}
-.huge{display:flex;flex-direction:column;align-items:flex-end;justify-content:space-between;font-weight:700;font-size:clamp(76px,24vw,112px);line-height:.82;letter-spacing:-.07em}
-.huge small{font-weight:600;font-size:18px;letter-spacing:-.01em;line-height:1}
 
 /* Judul bagian */
 .sec{margin-top:40px}
@@ -168,20 +162,14 @@ body[data-view="daftar"] .mappane{display:none}
 body[data-view="peta"] .listpane{display:none}
 
 /* Banner game */
-.game{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:6px 16px;align-items:center;margin-top:40px;padding:24px;border-radius:var(--r-xl);background:#23704f;color:#f3efe4;text-decoration:none}
-.game:focus-visible{outline-color:var(--ink)}
-.game-tag{grid-column:1;justify-self:start;display:inline-flex;align-items:center;height:30px;padding:0 13px;border-radius:999px;background:var(--lime);color:var(--ink);font-weight:700;font-size:13px}
-.game-bins{grid-column:2;grid-row:1;display:flex;gap:6px}
-.game-bins i{width:18px;height:24px;border-radius:4px 4px 8px 8px;border-top:5px solid #f3efe4}
-.game-title{grid-column:1/-1;margin-top:10px;font-weight:700;font-size:clamp(26px,7.4vw,34px);line-height:1.05;letter-spacing:-.045em}
-.game-text{grid-column:1/-1;font-size:16px;line-height:1.45;color:#d6e6da}
-.game-go{grid-column:1/-1;margin-top:14px;background:var(--white);color:var(--ink)}
-@media (min-width:700px){
-  .game{padding:28px 32px;column-gap:32px}
-  .game-bins{align-self:start;justify-self:end}
-  .game-title,.game-text{grid-column:1}
-  .game-go{grid-column:2;grid-row:2/span 2;margin-top:0}
-}
+.game{display:flex;align-items:center;justify-content:space-between;gap:14px;background:#23704f;color:#f3efe4;text-decoration:none}
+.game-info{display:block}
+.game .lbl{display:block}
+.game .lbl .g{color:#b9d6c3}
+.game-title{display:block;margin-top:14px;font-weight:600;font-size:18px;line-height:1.25;letter-spacing:-.02em;color:var(--white)}
+.game-side{display:flex;flex-direction:column;align-items:flex-end;gap:18px;flex:none}
+.game-bins{display:flex;gap:5px}
+.game-bins i{width:14px;height:20px;border-radius:3px 3px 6px 6px;border-top:4px solid #f3efe4}
 
 /* Panduan */
 .guide{scroll-margin-top:16px}
@@ -279,13 +267,16 @@ dialog::backdrop{background:rgba(18,18,18,.45)}
       <p class="fine" id="locnote">Lokasi Anda hanya dipakai di perangkat ini untuk menghitung jarak, tidak dikirim dan tidak disimpan.</p>
     </section>
 
-    <section class="card lime" aria-labelledby="h-count">
-      <div>
-        <h2 class="lbl" id="h-count">Drop Box <span class="g">aktif</span></h2>
-        <p class="lime-meta"><b id="n-kec">16 kecamatan</b>di Kota Semarang</p>
-      </div>
-      <p class="huge"><span id="n-box">58</span><small>lokasi</small></p>
-    </section>
+    <a class="card game" href="https://intip.in/gamesampahb3" target="_blank" rel="noopener">
+      <span class="game-info">
+        <span class="lbl">Game <span class="g">edukasi</span></span>
+        <span class="game-title">Mainkan game Pilah Sampah B3</span>
+      </span>
+      <span class="game-side" aria-hidden="true">
+        <span class="game-bins"><i style="background:var(--red)"></i><i style="background:var(--orange)"></i><i style="background:var(--ink)"></i><i style="background:var(--brown)"></i></span>
+        <span class="circle"><svg class="ic" viewBox="0 0 24 24"><path d="M7 17L17 7M9 7h8v8"/></svg></span>
+      </span>
+    </a>
   </div>
 
   <section class="sec" aria-labelledby="h-daftar">
@@ -315,14 +306,6 @@ dialog::backdrop{background:rgba(18,18,18,.45)}
       </div>
     </div>
   </section>
-
-  <a class="game" href="https://intip.in/gamesampahb3" target="_blank" rel="noopener">
-    <span class="game-tag">Game edukasi</span>
-    <span class="game-bins" aria-hidden="true"><i style="background:var(--red)"></i><i style="background:var(--orange)"></i><i style="background:var(--ink)"></i><i style="background:var(--brown)"></i></span>
-    <span class="game-title">Sudah bisa memilah Sampah B3? Coba mainkan!</span>
-    <span class="game-text">Seret setiap Sampah B3 rumah tangga ke kemasan yang sesuai dengan jenisnya. Tersedia tiga tingkat kesulitan: Easy, Medium, dan Hard.</span>
-    <span class="pill game-go">Mainkan game Pilah Sampah B3</span>
-  </a>
 
   <section class="sec guide" id="panduan" aria-labelledby="h-pilah">
     <h2 class="h2" id="h-pilah">Cara memilah <span class="g">Sampah B3</span></h2>
@@ -756,12 +739,6 @@ function renderChips(){
     box.appendChild(b);
   });
 }
-function renderCount(){
-  var k = {};
-  state.fixed.forEach(function(r){ if (r.kecKey) k[r.kecKey] = 1; });
-  $('n-box').textContent = String(state.fixed.length);
-  $('n-kec').textContent = Object.keys(k).length + ' kecamatan';
-}
 function setCat(c){
   state.cat = c;
   state.limit = FIRST;
@@ -945,7 +922,6 @@ function setupWA(){
 function apply(d){
   state.fixed = d.fixed; state.mobile = d.mobile;
   if (state.cat && !d.fixed.some(function(r){ return r.cat === state.cat; })) state.cat = '';
-  renderCount();
   renderChips();
   updateHero();
   render();
