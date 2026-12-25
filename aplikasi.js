@@ -344,17 +344,40 @@ function render(keepMap){
   });
   drawMap(!keepMap);
 }
+var kotaKunci = '', kotaPertama = true;
 function drawCity(){
   var g = $('titik-kota'), NS = 'http://www.w3.org/2000/svg';
-  g.textContent = '';
-  state.fixed.forEach(function(r){
-    if (r.lat == null) return;
-    var c = document.createElementNS(NS, 'circle');
-    c.setAttribute('cx', ((r.lng - 110.25) * 9925.46).toFixed(0));
-    c.setAttribute('cy', ((-6.92 - r.lat) * 10000).toFixed(0));
-    c.setAttribute('r', '31');
-    g.appendChild(c);
+  var pts = state.fixed.filter(function(r){ return r.lat != null; }).map(function(r){
+    return [Math.round((r.lng - 110.25) * 9925.46), Math.round((-6.92 - r.lat) * 10000)];
   });
+  if (JSON.stringify(pts) === kotaKunci) return;
+  kotaKunci = JSON.stringify(pts);
+  g.textContent = '';
+  var dot = function(p, cls, delay){
+    var c = document.createElementNS(NS, 'circle');
+    c.setAttribute('cx', p[0]); c.setAttribute('cy', p[1]); c.setAttribute('r', '31');
+    c.setAttribute('class', cls);
+    c.style.animationDelay = delay.toFixed(2) + 's';
+    g.appendChild(c);
+  };
+  /* lima titik berdenyut bergantian */
+  for (var i = 0; i < 5 && pts.length; i++) dot(pts[Math.floor((i + .5) * pts.length / 5)], 'riak', 2 + i * 1.2);
+  pts.forEach(function(p, n){ dot(p, 't', .25 + p[0] / 2600 * .9 + n % 5 * .05); });
+  if (kotaPertama){
+    kotaPertama = false;
+    g.setAttribute('class', 'baru');
+    setTimeout(function(){ g.removeAttribute('class'); }, 2600);
+  }
+}
+/* Gambar barang di beranda melompat sekali saat pertama terlihat */
+if (window.IntersectionObserver){
+  var baris = document.querySelector('#v-cari .empat');
+  var io = new IntersectionObserver(function(e){
+    if (!e[0].isIntersecting) return;
+    io.disconnect();
+    setTimeout(function(){ baris.classList.add('lompat'); }, 350);
+  }, {threshold:.9});
+  io.observe(baris);
 }
 
 /* Peta jalan OpenStreetMap di beranda, ditimpa di atas gambar batas kecamatan.
