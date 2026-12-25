@@ -11,7 +11,7 @@ var SNAPSHOT = [["A001","Kantor Kelurahan Gedawang","Kantor Kelurahan","Gedawang
 /* Daftar 177 kelurahan per kecamatan Kota Semarang, untuk pencarian kelurahan yang belum memiliki drop box */
 var GAZ = {"Banyumanik":["Banyumanik","Gedawang","Jabungan","Ngesrep","Padangsari","Pedalangan","Pudakpayung","Srondol Kulon","Srondol Wetan","Sumurboto","Tinjomoyo"],"Candisari":["Candi","Jatingaleh","Jomblang","Kaliwiru","Karanganyar Gunung","Tegalsari","Wonotingal"],"Gajahmungkur":["Bendanduwur","Bendan Ngisor","Bendungan","Gajahmungkur","Karangrejo","Lempongsari","Petompon","Sampangan"],"Gayamsari":["Gayamsari","Kaligawe","Pandean Lamper","Sambirejo","Sawahbesar","Siwalan","Tambakrejo"],"Genuk":["Bangetayu Kulon","Bangetayu Wetan","Banjardowo","Gebangsari","Genuksari","Karangroto","Kudu","Muktiharjo Lor","Penggaron Lor","Sembungharjo","Terboyo Kulon","Terboyo Wetan","Trimulyo"],"Gunungpati":["Cepoko","Gunungpati","Jatirejo","Kalisegoro","Kandri","Mangunsari","Ngijo","Nongkosawit","Pakintelan","Patemon","Plalangan","Pongangan","Sadeng","Sekaran","Sukorejo","Sumurejo"],"Mijen":["Bubakan","Cangkiran","Jatibarang","Jatisari","Karangmalang","Kedungpane","Mijen","Ngadirgo","Pesantren","Polaman","Purwosari","Tambangan","Wonolopo","Wonoplumbon"],"Ngaliyan":["Bambankerep","Bringin","Gondoriyo","Kalipancur","Ngaliyan","Podorejo","Purwoyoso","Tambakaji","Wonosari","Wates"],"Pedurungan":["Gemah","Kalicari","Muktiharjo Kidul","Palebon","Pedurungan Kidul","Pedurungan Lor","Pedurungan Tengah","Penggaron Kidul","Plamongan Sari","Tlogomulyo","Tlogosari Kulon","Tlogosari Wetan"],"Semarang Barat":["Bojongsalaman","Bongsari","Cabean","Gisikdrono","Kalibanteng Kidul","Kalibanteng Kulon","Karangayu","Kembangarum","Krapyak","Krobokan","Manyaran","Ngemplak Simongan","Salaman Mloyo","Tambakharjo","Tawang Mas","Tawangsari"],"Semarang Selatan":["Barusari","Bulustalan","Lamper Kidul","Lamper Lor","Lamper Tengah","Mugassari","Peterongan","Pleburan","Randusari","Wonodri"],"Semarang Tengah":["Bangunharjo","Brumbungan","Gabahan","Jagalan","Karangkidul","Kauman","Kembangsari","Kranggan","Miroto","Pandansari","Pekunden","Pendrikan Kidul","Pendrikan Lor","Purwodinatan","Sekayu"],"Semarang Timur":["Bugangan","Karangtempel","Karangturi","Kebonagung","Kemijen","Mlatibaru","Mlatiharjo","Rejomulyo","Rejosari","Sarirejo"],"Semarang Utara":["Bandarharjo","Bulu Lor","Dadapsari","Kuningan","Panggung Kidul","Panggung Lor","Plombokan","Purwosari","Tanjung Mas"],"Tembalang":["Bulusan","Jangli","Kedungmundu","Kramas","Mangunharjo","Meteseh","Rowosari","Sambiroto","Sendangguwo","Sendangmulyo","Tandang","Tembalang"],"Tugu":["Jerakah","Karanganyar","Mangkang Kulon","Mangkang Wetan","Mangunharjo","Randu Garut","Tugurejo"]};
 var ICON = {arah:'<svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3l9 9-9 9-9-9z"/><path d="M9 14v-3h6M13 9l2 2-2 2"/></svg>'};
-var FIRST = 5, STEP = 10;
+var FIRST = 5, STEP = 10, ZOOM_KOTA = 12;
 /* Barang yang termasuk Sampah B3: f berkas gambar, n nama, g kelompok, a kata lain untuk pencarian */
 var BARANG = [
   {"f": "baterai", "n": "Baterai", "g": "elektronik", "a": "batu aa aaa abc"},
@@ -245,6 +245,7 @@ var wide = window.matchMedia('(min-width:1000px)');
 function setSearch(v){ state.q = v; state.limit = FIRST; state.sel = null; }
 function byCode(k){ return state.fixed.concat(state.mobile).filter(function(r){ return r.kode === k; })[0] || null; }
 function place(r){ return [r.kel ? 'Kel. ' + r.kel : '', r.kec ? 'Kec. ' + r.kec : ''].filter(Boolean).join(', '); }
+function short(r){ return r.kel === r.kec || !r.kel ? r.kec : r.kel + ', ' + r.kec; }
 function withDist(r){ r.dist = state.pos && r.lat != null ? haversine(state.pos.lat, state.pos.lng, r.lat, r.lng) : null; return r; }
 
 /* ---------- Daftar lokasi ---------- */
@@ -274,7 +275,7 @@ function rowEl(r, i){
   b.appendChild(no);
   var isi = el('span', 'isi');
   isi.appendChild(el('b', '', r.nama));
-  isi.appendChild(el('small', '', place(r)));
+  isi.appendChild(el('small', '', short(r)));
   if (r.restricted) isi.appendChild(flagEl('span'));
   b.appendChild(isi);
   if (r.dist != null) b.appendChild(el('span', 'jarak', fmtDist(r.dist)));
@@ -351,9 +352,30 @@ function drawCity(){
     var c = document.createElementNS(NS, 'circle');
     c.setAttribute('cx', ((r.lng - 110.25) * 9925.46).toFixed(0));
     c.setAttribute('cy', ((-6.92 - r.lat) * 10000).toFixed(0));
-    c.setAttribute('r', '25');
+    c.setAttribute('r', '31');
     g.appendChild(c);
   });
+}
+
+/* Peta jalan OpenStreetMap di beranda, ditimpa di atas gambar batas kecamatan.
+   Skala gambar: 1.488,82 px per derajat bujur, sudut kiri atas 110.09887 BT dan 6.83 LS. */
+var ubinSiap = false;
+function drawTiles(){
+  if (ubinSiap || wide.matches) return;
+  ubinSiap = true;
+  var Z = ZOOM_KOTA, n = Math.pow(2, Z), k = 1488.82 * 360 / n, box = $('ubin');
+  var my = function(lat){ var t = lat * Math.PI / 180; return (1 - Math.log(Math.tan(t) + 1 / Math.cos(t)) / Math.PI) / 2 * n; };
+  var x0 = (110.09887 + 180) / 360 * n, y0 = my(-6.83);
+  var w = Math.min(560, window.innerWidth), kiri = 421 - w / 2, kanan = 421 + w / 2;
+  for (var x = Math.floor(x0 + kiri / k); x <= Math.floor(x0 + kanan / k); x++)
+    for (var y = Math.floor(y0 + 120 / k); y <= Math.floor(y0 + 470 / k); y++){
+      var im = new Image();
+      im.alt = '';
+      im.style.cssText = 'left:' + ((x - x0) * k).toFixed(2) + 'px;top:' + ((y - y0) * k).toFixed(2) + 'px;width:' + (k + .3).toFixed(2) + 'px;height:' + (k + .3).toFixed(2) + 'px';
+      im.onload = function(){ this.className = 'siap'; };
+      im.src = 'https://tile.openstreetmap.org/' + Z + '/' + x + '/' + y + '.png';
+      box.appendChild(im);
+    }
 }
 
 /* ---------- Detail ---------- */
@@ -426,6 +448,9 @@ function ensureMap(){
     map.attributionControl.setPrefix(false).setPosition('topleft');
     L.tileLayer('https://tile.openstreetmap.org/{z}/{x}/{y}.png', {maxZoom:19,
       attribution:'© <a href="https://www.openstreetmap.org/copyright" target="_blank" rel="noopener">OpenStreetMap</a>'}).addTo(map);
+    fetch('aset/batas.json').then(function(r){ return r.json(); }).then(function(b){
+      L.polygon(b.map(function(x){ return [x]; }), {color:'#121212', weight:1.4, opacity:.45, dashArray:'5 5', fill:false, interactive:false}).addTo(map);
+    }).catch(function(){});
     layer = L.layerGroup().addTo(map);
     if (!wide.matches) map.attributionControl.setPosition('bottomright');
     drawMap(true);
@@ -588,6 +613,7 @@ function route(){
   if (v === 'detail') renderDetail();
   scroller().scrollTop = old === 'detail' && v === 'lokasi' ? (pos.lokasi || 0) : 0;
   if (mapVisible()) ensureMap();
+  if (v === 'cari') drawTiles();
 }
 
 /* ---------- Mulai ---------- */
