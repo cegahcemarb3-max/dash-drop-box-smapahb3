@@ -306,8 +306,6 @@ summary:focus-visible{outline-offset:-3px;border-radius:24px}
 @media (prefers-reduced-motion:reduce){*,*::before,*::after{transition:none!important;animation:none!important}}
 </style>
 <!-- GAYA SERAGAM: mulai -->
-<!-- Salinan paket di situs ini, supaya gaya tetap menyala selama alamat pusat belum tayang. Kalau alamat pusat sudah tayang, isinya menimpa salinan ini -->
-<link rel="stylesheet" href="aset/gaya-seragam.css">
 <link rel="stylesheet" href="https://cegahcemarb3-max.github.io/gaya-seragam/v1/gaya-seragam.css">
 <style id="gs-jembatan" media="not all" data-gs-tab=".menu a[aria-current]">
 /* 0. Halaman */
@@ -347,7 +345,7 @@ body:not(#_#_#_){background:var(--gs-latar);color:var(--gs-teks);font-family:var
 /* 2e. Pilihan yang TIDAK aktif */
 :where(.seg button):not(#_#_#_){--gl:var(--gs-diam);--gh:var(--gs-diam-sentuh);--gp:var(--gs-diam-tekan);--gt:var(--gs-diam-tepi);--gx:var(--gs-diam-teks)}
 /* 2g. Pilihan yang aktif */
-:where(.seg button[aria-pressed="true"]):not(#_#_#_){--gl:var(--gs-aktif);--gh:var(--gs-aktif-sentuh);--gp:var(--gs-aktif-tekan);--gt:var(--gs-aktif-tepi);--gx:var(--gs-aktif-teks)}
+:where(.seg button[aria-pressed="true"]):not(#_#_#_){--gl:var(--gs-pilih);--gh:var(--gs-pilih-sentuh);--gp:var(--gs-pilih-tekan);--gt:var(--gs-pilih-tepi);--gx:var(--gs-pilih-teks)}
 /* 2i. Baki */
 :where(.seg,.timbang):not(#_#_#_){background:var(--gs-baki);border-color:transparent;box-shadow:none;border-radius:99px;-webkit-backdrop-filter:none;backdrop-filter:none}
 
@@ -386,9 +384,9 @@ body:not(#_#_#_){background:var(--gs-latar);color:var(--gs-teks);font-family:var
 :where(.cari input):not(#_#_#_){color:var(--gs-teks)}
 
 /* 5. Nomor urut, titik status, dan tanda terpilih */
-:where(.no):not(#_#_#_){background:var(--gs-pil-abu);color:var(--gs-teks)}
-:where(.no.titik):not(#_#_#_){background:var(--gs-teks)}
-:where(.buka[aria-expanded="true"] .no,.perlu em):not(#_#_#_){background:var(--gs-teks);color:var(--gs-latar)}
+:where(.no):not(#_#_#_){background:var(--gs-pil-abu-isi);box-shadow:var(--gs-pil-abu-tepi);color:var(--gs-pil-abu-teks)}
+:where(.no.titik):not(#_#_#_){background:var(--gs-teks);box-shadow:none}
+:where(.buka[aria-expanded="true"] .no,.perlu em):not(#_#_#_){background:var(--gs-teks);box-shadow:none;color:var(--gs-latar)}
 :where(.ket span:first-child):not(#_#_#_)::before{background:var(--gs-pil-hijau-ikon)}
 :where(.tanya i):not(#_#_#_){background:var(--gs-isian);border-color:var(--gs-garis-isian)}
 :where(.tanya[aria-pressed="true"] i):not(#_#_#_){border-color:var(--gs-teks)}
