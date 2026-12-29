@@ -305,6 +305,175 @@ summary:focus-visible{outline-offset:-3px;border-radius:24px}
 @media (min-width:1000px) and (max-width:1240px){.layang .game{display:none}}
 @media (prefers-reduced-motion:reduce){*,*::before,*::after{transition:none!important;animation:none!important}}
 </style>
+<!-- GAYA SERAGAM: mulai -->
+<!-- Salinan paket di situs ini, supaya gaya tetap menyala selama alamat pusat belum tayang. Kalau alamat pusat sudah tayang, isinya menimpa salinan ini -->
+<link rel="stylesheet" href="aset/gaya-seragam.css">
+<link rel="stylesheet" href="https://cegahcemarb3-max.github.io/gaya-seragam/v1/gaya-seragam.css">
+<style id="gs-jembatan" media="not all" data-gs-tab=".menu a[aria-current]">
+/* 0. Halaman */
+html:not(#_#_#_){background:var(--gs-latar)}
+body:not(#_#_#_){background:var(--gs-latar);color:var(--gs-teks);font-family:var(--gs-huruf);color-scheme:light}
+:root[data-gs-mode=gelap]:not(#_#_#_),:root[data-gs-mode=gelap] body:not(#_#_#_){color-scheme:dark}
+:where(#v-hubungi):not(#_#_#_)::before{background:linear-gradient(180deg,var(--gs-pil-biru) 72%,var(--gs-latar))}
+:where(.hero):not(#_#_#_){background:linear-gradient(180deg,var(--gs-pil-biru) 97%,var(--gs-latar) 97%)}
+@media(min-width:1000px){:where(.hero):not(#_#_#_){background:none}}
+:where(.hero):not(#_#_#_)::before{background:linear-gradient(180deg,var(--gs-pil-biru) 66%,transparent)}
+/* Peta hiasan beranda: di mode gelap diredupkan supaya judul di atasnya terbaca */
+:where(:root[data-gs-mode=gelap] .kota > img):not(#_#_#_){opacity:.13}
+:where(:root[data-gs-mode=gelap] .ubin):not(#_#_#_){opacity:.3}
+:where(#titik-kota):not(#_#_#_){fill:var(--gs-teks);stroke:var(--gs-latar)}
+:where(.langit > svg):not(#_#_#_){fill:var(--gs-isian)}
+:where(.langit span svg):not(#_#_#_){stroke:var(--gs-isian)}
+:where(:root[data-gs-mode=gelap] .langit > svg):not(#_#_#_){fill:var(--gs-garis-isian)}
+:where(:root[data-gs-mode=gelap] .langit span svg):not(#_#_#_){stroke:var(--gs-garis-isian)}
+
+/* 1. Variabel warna milik aplikasi, semuanya warna rata */
+:root:not(#_#_#_){--bg:var(--gs-latar);--ink:var(--gs-teks);--mute:var(--gs-teks-3);--soft:var(--gs-teks-2);--line:var(--gs-garis);--seg:var(--gs-garis);--white:var(--gs-kotak-rata);--lime:var(--gs-lime-rata);--blue:var(--gs-sorot);--sea:var(--gs-pil-biru);--red:var(--gs-teks);--font:var(--gs-huruf)}
+
+/* 2. Semua tombol dan tab. Bawaannya bening */
+:where(.utama,.kedua,.balik,.seg button,.timbang button,.menu a,.game b):not(#_#_#_){--gl:var(--gs-bening);--gh:var(--gs-bening-sentuh);--gp:var(--gs-bening-tekan);--gt:var(--gs-bening-tepi);--gx:var(--gs-bening-teks);
+  background:var(--gl) border-box;border-color:transparent;border-radius:99px;box-shadow:var(--gt);color:var(--gx);font-family:var(--gs-huruf-tombol);font-weight:var(--gs-tebal-tombol);text-shadow:var(--gs-bayang-teks);-webkit-backdrop-filter:none;backdrop-filter:none}
+@media(hover:hover){:where(.utama,.kedua,.balik,.seg button,.timbang button,.menu a,.game b):not(#_#_#_):hover:not(:disabled){background:var(--gh) border-box;border-color:transparent;color:var(--gx)}}
+:where(.utama,.kedua,.balik,.seg button,.timbang button,.menu a,.game b):not(#_#_#_):active:not(:disabled){background:var(--gp) border-box}
+:where(.utama,.kedua,.balik,.seg button,.timbang button,.menu a,.game b):not(#_#_#_):focus-visible{outline:2.5px solid var(--gs-teks);outline-offset:2px}
+/* Dua warna lama di tempat ini hanya bisa dikalahkan dengan !important */
+:where(#peta .leaflet-popup-content .utama):not(#_#_#_){color:var(--gx)!important}
+:where(.wadah .kedua):not(#_#_#_){background:var(--gl) border-box!important}
+/* 2a. Lime: tombol utama */
+:where(#dekat,#dekat2,#kirim,#kurang .utama,#d-arah .utama,.aksi .utama,.sebaris .utama):not(#_#_#_){--gl:var(--gs-lime);--gh:var(--gs-lime-sentuh);--gp:var(--gs-lime-tekan);--gt:var(--gs-lime-tepi);--gx:var(--gs-lime-teks)}
+/* 2b. Kuning: tombol di banner game */
+:where(.game b):not(#_#_#_){--gl:var(--gs-kuning);--gh:var(--gs-kuning-sentuh);--gp:var(--gs-kuning-tekan);--gx:var(--gs-kuning-teks);--gt:0 5px 0 color-mix(in srgb,var(--gs-kuning-rata) 62%,black),0 9px 14px rgba(0,0,0,.28)}
+@keyframes tekan{0%,80%,100%{transform:translateY(-3px);box-shadow:0 5px 0 color-mix(in srgb,var(--gs-kuning-rata) 62%,black),0 9px 14px rgba(0,0,0,.28)}86%{transform:translateY(1px);box-shadow:0 1px 0 color-mix(in srgb,var(--gs-kuning-rata) 62%,black),0 3px 5px rgba(0,0,0,.28)}92%{transform:translateY(-5px);box-shadow:0 7px 0 color-mix(in srgb,var(--gs-kuning-rata) 62%,black),0 12px 16px rgba(0,0,0,.28)}}
+/* 2e. Pilihan yang TIDAK aktif */
+:where(.seg button):not(#_#_#_){--gl:var(--gs-diam);--gh:var(--gs-diam-sentuh);--gp:var(--gs-diam-tekan);--gt:var(--gs-diam-tepi);--gx:var(--gs-diam-teks)}
+/* 2g. Pilihan yang aktif */
+:where(.seg button[aria-pressed="true"]):not(#_#_#_){--gl:var(--gs-aktif);--gh:var(--gs-aktif-sentuh);--gp:var(--gs-aktif-tekan);--gt:var(--gs-aktif-tepi);--gx:var(--gs-aktif-teks)}
+/* 2i. Baki */
+:where(.seg,.timbang):not(#_#_#_){background:var(--gs-baki);border-color:transparent;box-shadow:none;border-radius:99px;-webkit-backdrop-filter:none;backdrop-filter:none}
+
+/* 3. Kotak */
+:where(.kartu,.kotak-cari,.perlu,.pesan,#grid-cek .brg):not(#_#_#_){background:var(--gs-kotak) border-box;border-color:transparent;border-radius:var(--gs-sudut);box-shadow:var(--gs-kotak-tepi);color:var(--gs-teks);-webkit-backdrop-filter:none;backdrop-filter:none}
+@media(min-width:1000px){:where(.kotak-cari):not(#_#_#_){background:none;box-shadow:none}}
+/* 3a. Kotak kecil di dalam kotak */
+:where(.daftar,.tanya,.isidaftar .brg):not(#_#_#_){background:var(--gs-dalam) border-box;border-color:transparent;border-radius:var(--gs-sudut-dalam);box-shadow:var(--gs-dalam-tepi);color:var(--gs-teks)}
+:where(.isidaftar .brg):not(#_#_#_){background:var(--gs-kotak-rata)}
+/* Kotak yang sedang dipilih */
+:where(.perlu[aria-pressed="true"],.tanya[aria-pressed="true"],.brg[aria-pressed="true"]):not(#_#_#_){background:var(--gs-sorot);box-shadow:0 0 0 1.5px var(--gs-teks)}
+/* 3b. Kotak yang melayang */
+:where(.layang section,#peta .leaflet-popup-content-wrapper,#peta .leaflet-bar):not(#_#_#_){background:var(--gs-panel) border-box;border-color:transparent;box-shadow:var(--gs-panel-tepi);color:var(--gs-teks);-webkit-backdrop-filter:none;backdrop-filter:none}
+:where(.layang section,#peta .leaflet-popup-content-wrapper):not(#_#_#_){border-radius:var(--gs-sudut)}
+:where(#peta .leaflet-popup-tip):not(#_#_#_){background:var(--gs-panel-rata);box-shadow:none}
+/* 3d. Balon Droppy dan ekornya memakai warna rata yang sama */
+:where(.balon):not(#_#_#_){background:var(--gs-panel-rata);color:var(--gs-teks)}
+:where(.balon svg):not(#_#_#_){fill:var(--gs-panel-rata)}
+/* 3e. Panggung cek barang, warnanya ditulis dari JavaScript */
+:where(#panggung):not(#_#_#_){background:var(--gs-pil-abu)!important;border-radius:var(--gs-sudut)}
+:where(#panggung[style*="255, 220, 200"]):not(#_#_#_){background:var(--gs-pil-persik)!important}
+:where(#panggung[style*="245, 212, 208"]):not(#_#_#_){background:var(--gs-pil-ceri)!important}
+:where(#panggung[style*="234, 219, 201"]):not(#_#_#_){background:var(--gs-pil-kuning)!important}
+/* 3f. Banner game: hijau tua milik paket di kedua mode */
+:where(.game):not(#_#_#_){background-color:var(--gs-grafik-2);border-radius:var(--gs-sudut);color:var(--gs-grafik-2-teks)}
+:where(.game small,.game em):not(#_#_#_){color:var(--gs-grafik-2-teks)}
+:where(:root[data-gs-mode=gelap] .game):not(#_#_#_){background-color:var(--gs-grafik-6);color:var(--gs-grafik-6-teks)}
+:where(:root[data-gs-mode=gelap] .game small,:root[data-gs-mode=gelap] .game em):not(#_#_#_){color:var(--gs-grafik-6-teks)}
+
+/* 4. Kolom isian */
+:where(.cari,.isian input,.pesan textarea):not(#_#_#_){background-color:var(--gs-isian);border-color:transparent;box-shadow:0 0 0 1px var(--gs-garis-isian);color:var(--gs-teks);font-family:var(--gs-huruf)}
+:where(.isian input,.pesan textarea):not(#_#_#_):focus{outline:2.5px solid var(--gs-teks);outline-offset:0;background-color:var(--gs-isian)}
+:where(.cari):not(#_#_#_):focus-within{box-shadow:0 0 0 2.5px var(--gs-teks)}
+:where(.cari input,.isian input,.pesan textarea):not(#_#_#_)::placeholder{color:var(--gs-teks-3);opacity:1}
+:where(.cari,.cari span):not(#_#_#_){color:var(--gs-teks-3)}
+:where(.cari input):not(#_#_#_){color:var(--gs-teks)}
+
+/* 5. Nomor urut, titik status, dan tanda terpilih */
+:where(.no):not(#_#_#_){background:var(--gs-pil-abu);color:var(--gs-teks)}
+:where(.no.titik):not(#_#_#_){background:var(--gs-teks)}
+:where(.buka[aria-expanded="true"] .no,.perlu em):not(#_#_#_){background:var(--gs-teks);color:var(--gs-latar)}
+:where(.ket span:first-child):not(#_#_#_)::before{background:var(--gs-pil-hijau-ikon)}
+:where(.tanya i):not(#_#_#_){background:var(--gs-isian);border-color:var(--gs-garis-isian)}
+:where(.tanya[aria-pressed="true"] i):not(#_#_#_){border-color:var(--gs-teks)}
+:where(.kelompok i):not(#_#_#_){box-shadow:0 0 0 1px var(--gs-garis-isian)}
+
+/* 6. Daftar dan garis */
+:where(.baris,details,.tab):not(#_#_#_){border-color:var(--gs-garis)}
+@media(hover:hover){:where(.buka,summary,.lipat):not(#_#_#_):hover{background:var(--gs-sentuh)}}
+
+/* 6a. Unsur di atas peta. Petanya sendiri dibiarkan */
+:where(.osm,#peta .leaflet-control-attribution):not(#_#_#_){background:var(--gs-panel-rata);color:var(--gs-teks-2)}
+:where(#peta .leaflet-bar a):not(#_#_#_){background:var(--gs-panel-rata);border-color:var(--gs-garis);color:var(--gs-teks)}
+:where(#peta .leaflet-bar a.leaflet-disabled):not(#_#_#_){color:var(--gs-teks-3)}
+:where(#peta .leaflet-popup-close-button):not(#_#_#_){color:var(--gs-teks-2)}
+:where(.petabox,#peta):not(#_#_#_){background:var(--gs-latar)}
+:where(.mk):not(#_#_#_){background:var(--gs-panel-rata);color:var(--gs-teks);border-color:var(--gs-teks)}
+:where(.mk.kecil-titik,.mk.pilih):not(#_#_#_){background:var(--gs-teks);color:var(--gs-latar);border-color:var(--gs-latar)}
+:where(.me):not(#_#_#_){background:var(--gs-pil-biru-ikon);border-color:var(--gs-latar)}
+
+/* 7. Tulisan yang warnanya ditulis langsung */
+:where(.judul h1):not(#_#_#_){color:var(--gs-teks)}
+:where(.judul p,.judul h1 span):not(#_#_#_){color:var(--gs-teks-2)}
+
+/* 9. Ikon kaca di dua pintasan halaman Hubungi DLH */
+:where(#m-jemput > i):not(#_#_#_){background:var(--gs-ikon-truk) center/contain no-repeat;border-color:transparent;box-shadow:none}
+:where(#m-tanya > i):not(#_#_#_){background:var(--gs-ikon-obrolan) center/contain no-repeat;border-color:transparent;box-shadow:none}
+:where(.perlu > i) > *{visibility:hidden}
+
+/* 10. TAB DI ATAS. Hanya bagian ini yang boleh memuat posisi, ukuran, dan jarak */
+@media screen{
+:root:not(#_#_#_){--gs-tab:calc(66px + env(safe-area-inset-top,0px))}
+html:not(#_#_#_){scroll-padding-top:var(--gs-tab)}
+/* 10a */
+:where(.app):not(#_#_#_){padding-top:calc(0px + var(--gs-tab))}
+/* 10b */
+body:not(#_#_#_)::before{content:"";position:fixed;z-index:1199;left:0;right:0;top:0;height:var(--gs-tab);background:linear-gradient(var(--gs-latar) calc(100% - 6px),transparent);pointer-events:none}
+/* 10c */
+:where(.menu):not(#_#_#_){position:fixed;z-index:1200;top:calc(8px + env(safe-area-inset-top,0px));bottom:auto;left:10px;right:10px;width:fit-content;min-width:0;max-width:calc(100vw - 20px);height:52px;min-height:0;margin:0 auto;padding:5px;box-sizing:border-box;transform:none;display:flex;flex-flow:row nowrap;align-items:center;justify-content:flex-start;gap:5px;overflow:auto hidden;overscroll-behavior-x:contain;scrollbar-width:none;background:var(--gs-baki)!important;border:0;border-radius:99px;box-shadow:none;-webkit-backdrop-filter:none;backdrop-filter:none}
+/* 10d */
+:where(.menu a):not(#_#_#_){position:relative;flex:1 0 auto;width:auto;min-width:0;height:42px;min-height:0;margin:0;padding:0 13px;display:flex;flex-flow:row nowrap;align-items:center;justify-content:center;gap:7px;border-radius:99px;font-size:14px;line-height:1.2;white-space:nowrap}
+:where(.menu a:not([aria-current])):not(#_#_#_){--gl:var(--gs-diam);--gh:var(--gs-diam-sentuh);--gp:var(--gs-diam-tekan);--gt:var(--gs-diam-tepi);--gx:var(--gs-diam-teks)}
+:where(.menu a[aria-current]):not(#_#_#_){--gl:var(--gs-aktif);--gh:var(--gs-aktif-sentuh);--gp:var(--gs-aktif-tekan);--gt:var(--gs-aktif-tepi);--gx:var(--gs-aktif-teks)}
+:where(.menu .ic):not(#_#_#_){width:18px;height:18px;margin:0;flex:none}
+/* 10g */
+:where(body[data-view="lokasi"] .petabox,body[data-view="detail"] .petabox):not(#_#_#_){top:calc(0px + var(--gs-tab) - 6px)}
+/* 10i */
+:where(.view):not(#_#_#_){padding-bottom:calc(28px + env(safe-area-inset-bottom,0px))}
+}
+/* 10 di HP: tiga tab dirapatkan sedikit supaya semuanya terlihat tanpa digeser */
+@media screen and (max-width:430px){
+:where(.menu a):not(#_#_#_){padding:0 9px;gap:5px;font-size:13px}
+:where(.menu .ic):not(#_#_#_){width:16px;height:16px}
+}
+/* 10 di layar lebar: bilah berada di atas panel kiri, peta di kanan tetap penuh */
+@media screen and (min-width:1000px){
+:where(.app):not(#_#_#_){padding-top:0}
+:where(.panel):not(#_#_#_){padding-top:var(--gs-tab);scroll-padding-top:var(--gs-tab)}
+body:not(#_#_#_)::before{right:auto;width:418px}
+:where(.menu):not(#_#_#_){left:16px;right:auto;width:398px;margin:0}
+:where(body[data-view] .petabox):not(#_#_#_){top:0}
+:where(#v-cari):not(#_#_#_){padding-bottom:0}
+:where(.menu a):not(#_#_#_){padding:0 11px}
+}
+/* Pengecualian: huruf baru lebih ramping, jadi tulisan ini perlu patah lebih awal supaya tidak menyentuh gambar wadah */
+:where(#panggung p):not(#_#_#_){width:47%}
+</style>
+<script>
+(function(){var R=document.documentElement,J=document.getElementById('gs-jembatan'),Q=window.matchMedia&&matchMedia('(prefers-color-scheme: dark)'),P=null;
+window.gsWarna=function(n){return getComputedStyle(R).getPropertyValue('--gs-'+n).trim()};
+if(!gsWarna('latar'))return;if(J)J.media='all';
+try{P=localStorage.getItem('gs-mode')}catch(e){}
+function pasang(){var g=P?P==='gelap':!!(Q&&Q.matches),t=document.querySelector('meta[name="theme-color"]');
+R.setAttribute('data-gs-mode',g?'gelap':'terang');if(t)t.content=g?'#000000':'#FFFFFF';
+try{window.dispatchEvent(new Event('gs-mode'))}catch(e){}}
+pasang();if(Q&&Q.addEventListener)Q.addEventListener('change',function(){if(!P)pasang()});
+document.addEventListener('click',function(e){if(!e.target.closest||!e.target.closest('[data-gs-ganti-mode]'))return;
+P=R.getAttribute('data-gs-mode')==='gelap'?'terang':'gelap';try{localStorage.setItem('gs-mode',P)}catch(x){}pasang()})})();
+</script>
+<script>
+(function(){var J=document.querySelector('style[data-gs-tab]'),S=J&&J.getAttribute('data-gs-tab');if(!S)return;
+function geser(){var e=document.querySelector(S),w=e&&e.parentElement;while(w&&w!==document.body&&w.scrollWidth<=w.clientWidth+1)w=w.parentElement;
+if(!w||w===document.body)return;var a=e.getBoundingClientRect(),b=w.getBoundingClientRect();w.scrollLeft+=a.left+a.width/2-b.left-b.width/2}
+document.addEventListener('click',function(){setTimeout(geser,60)});window.addEventListener('load',function(){setTimeout(geser,300)})})();
+</script>
+<!-- GAYA SERAGAM: selesai -->
 </head>
 <body data-view="cari">
 <div class="app">
